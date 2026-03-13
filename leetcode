@@ -1,0 +1,72 @@
+leetcode problems
+
+##188
+    def generate(self, numRows):
+        """
+        :type numRows: int
+        :rtype: List[List[int]]
+        """
+        i = 0
+        pascal_triangle = []
+        while i < numRows:
+            if i == 0:
+                pascal_triangle.append([1])
+            elif i == 1:
+                pascal_triangle.append([1,1])
+            else:
+                append = pascal_triangle[i-1]
+                ans = [1]
+                for j in range(len(append)-1):
+                    ans.append(append[j] + append[j+1])
+                ans.append(1)
+                pascal_triangle.append(ans)
+            i += 1
+        return pascal_triangle
+
+##14
+  def longestCommonPrefix(self, strs):
+        """
+        :type strs: List[str]
+        :rtype: str
+        """
+        if len(strs)==1:
+            return strs[0]
+        if len(strs)==0:
+            return ""
+        s=strs[0]
+        i=1
+        for i in range(1,len(strs)):
+            item=strs[i]
+            result=""
+            for j in range(0,min(len(s),len(item))):
+                if s[j]==item[j]:
+                    result=result+item[j]
+                else:
+                    break
+            s=result
+        return s
+
+##151
+ def reverseWords(self, s):
+        """
+        :type s: str
+        :rtype: str
+        """
+        return " ".join(s.split()[::-1])
+
+##58
+def lengthOfLastWord(self, s):
+        """
+        :type s: str
+        :rtype: int
+        """
+        count=0
+        n=len(s)-1
+        while s[n]==" ":
+            n-=1
+        for i in range(n,-1,-1):
+            if s[i]!=" ":
+                count+=1
+            else:
+                return count
+        return count
